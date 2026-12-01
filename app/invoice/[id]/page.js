@@ -15,18 +15,11 @@ export default function InvoicePage() {
   useEffect(() => {
     if (!orderId) return;
 
-    fetch('/api/orders?all=true')
+    fetch(`/api/orders?orderId=${encodeURIComponent(orderId)}`)
       .then(res => res.json())
       .then(data => {
-        if (data.success && Array.isArray(data.data)) {
-          const found = data.data.find(
-            o => o.id.toUpperCase() === orderId.toUpperCase()
-          );
-          if (found) {
-            setOrder(found);
-          } else {
-            setNotFound(true);
-          }
+        if (data.success && data.data) {
+          setOrder(data.data);
         } else {
           setNotFound(true);
         }
@@ -281,8 +274,12 @@ export default function InvoicePage() {
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px solid #000000', paddingBottom: '16px', marginBottom: '16px' }}>
           <div>
-            <div style={{ fontSize: '1.8rem', fontWeight: '900', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-              ERA43
+            <div style={{ marginBottom: '6px' }}>
+              <img
+                src="/images/brand/logo-full-black.png"
+                alt="ERA43"
+                style={{ height: '34px', width: 'auto', objectFit: 'contain' }}
+              />
             </div>
             <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '2px 0 6px', color: '#444' }}>
               Luxury Streetwear & Haute Couture

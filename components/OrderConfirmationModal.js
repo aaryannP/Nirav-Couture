@@ -1430,9 +1430,13 @@ export default function OrderConfirmationModal({ order, onClose }) {
               {/* Invoice Header */}
               <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px solid #000000', paddingBottom: '16px', marginBottom: '16px' }}>
                 <div>
-                  <h1 style={{ fontSize: '1.6rem', fontWeight: '900', letterSpacing: '0.15em', margin: 0, textTransform: 'uppercase' }}>
-                    ERA43
-                  </h1>
+                  <div style={{ marginBottom: '6px' }}>
+                    <img
+                      src="/images/brand/logo-full-black.png"
+                      alt="ERA43"
+                      style={{ height: '32px', width: 'auto', objectFit: 'contain' }}
+                    />
+                  </div>
                   <p style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '2px 0 6px', color: '#444' }}>
                     Luxury Streetwear & Haute Couture
                   </p>

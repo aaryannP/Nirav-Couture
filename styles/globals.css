@@ -5,6 +5,55 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cabinet+Grotesk:wght@700;800;900&display=swap');
 
+/* San Francisco Pro Display — Official Apple / Streetwear Typography */
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('/fonts/SF-Pro-Display-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('/fonts/SF-Pro-Display-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('/fonts/SF-Pro-Display-Semibold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('/fonts/SF-Pro-Display-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('/fonts/SF-Pro-Display-Heavy.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('/fonts/SF-Pro-Display-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* --------------------------------------------------------------------------
    1. CSS VARIABLES (Design Tokens)
    -------------------------------------------------------------------------- */
@@ -30,8 +79,8 @@
   --border-medium: #E5E7EB;
   --border-dark: #111111;
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Inter', sans-serif;
+  --font-sans: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
@@ -210,7 +259,25 @@ input, select, textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
+}
+.brand-logo-img-wrapper {
+  position: relative;
+  width: 130px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-logo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 .brand-logo-zed h1 {
   font-size: 1.55rem;
@@ -290,17 +357,17 @@ input, select, textarea {
    6. DROP-DOWN SEARCH OVERLAY (ZEDSONWEAR STYLE)
    -------------------------------------------------------------------------- */
 .search-overlay-zed {
-  position: fixed;
-  top: calc(var(--navbar-height) + var(--announce-height));
+  position: absolute;
+  top: 100%;
   left: 0;
   width: 100%;
   background: #FFFFFF;
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
   border-bottom: 1px solid var(--border-medium);
-  z-index: 99;
+  z-index: 999;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-12px);
+  transform: translateY(-8px);
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
   pointer-events: none;
   padding: 16px 0;
@@ -318,6 +385,7 @@ input, select, textarea {
   border: 1px solid #111111;
   border-radius: var(--radius-sm);
   overflow: hidden;
+  background: #FFFFFF;
 }
 .search-input-field {
   flex-grow: 1;
@@ -346,6 +414,19 @@ input, select, textarea {
 .search-submit-btn:hover {
   background: #333333;
 }
+.search-close-btn {
+  background: #F3F4F6;
+  color: #111111;
+  border-left: 1px solid #E5E7EB;
+  padding: 0 18px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.search-close-btn:hover {
+  background: #E5E7EB;
+}
 
 /* --------------------------------------------------------------------------
    7. SLIDE-OUT MENU DRAWER (LEFT SIDE)
@@ -353,9 +434,10 @@ input, select, textarea {
 .menu-drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  z-index: 998;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -373,12 +455,12 @@ input, select, textarea {
   width: 100%;
   max-width: 380px;
   background: #FFFFFF;
-  z-index: 999;
+  z-index: 2001;
   transform: translateX(-100%);
   transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
-  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 6px 0 30px rgba(0, 0, 0, 0.25);
 }
 .menu-drawer-zed.active {
   transform: translateX(0);
@@ -389,6 +471,7 @@ input, select, textarea {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid var(--border-light);
+  background: #FFFFFF;
 }
 .menu-drawer-nav {
   padding: 24px;
@@ -417,9 +500,10 @@ input, select, textarea {
 .cart-drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  z-index: 998;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -437,7 +521,7 @@ input, select, textarea {
   width: 100%;
   max-width: 440px;
   background: #FFFFFF;
-  z-index: 999;
+  z-index: 2001;
   transform: translateX(100%);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
@@ -2777,6 +2861,14 @@ input, select, textarea {
   .zed-menu-trigger-btn span {
     display: none;
   }
+}
+
+/* Hide Next.js dev overlay badges and dialogs during client demos */
+nextjs-portal,
+[data-nextjs-dialog-overlay],
+[data-nextjs-toast],
+div[class*="nextjs-toast"] {
+  display: none !important;
 }
 
 

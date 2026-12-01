@@ -95,15 +95,10 @@ function TrackOrderContent() {
     setActiveOrder(null);
 
     try {
-      const res = await fetch('/api/orders?all=true');
+      const res = await fetch(`/api/orders?track=${encodeURIComponent(id.trim())}`);
       const data = await res.json();
-      if (data.success) {
-        const found = data.data.find(
-          o =>
-            o.id.toUpperCase() === id.trim().toUpperCase() ||
-            (o.phone && o.phone.replace(/\D/g, '').includes(id.trim().replace(/\D/g, '')))
-        );
-        found ? setActiveOrder(found) : setNotFound(true);
+      if (data.success && data.data) {
+        setActiveOrder(data.data);
       } else {
         setNotFound(true);
       }

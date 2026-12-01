@@ -6,9 +6,13 @@ import { useStore } from '../../lib/store-context';
 import { INITIAL_PRODUCTS } from '../../lib/products-data';
 
 export default function WishlistPage() {
-  const { wishlist, addToCart } = useStore();
-  // wishlist always contains IDs (strings) after the store-context fix
-  const wishlistedProducts = INITIAL_PRODUCTS.filter(p => wishlist.includes(p.id));
+  const { wishlist = [], addToCart, clearWishlist } = useStore();
+  const list = Array.isArray(wishlist) ? wishlist : [];
+  
+  // Match products by id, slug, or stringified ID safely
+  const wishlistedProducts = INITIAL_PRODUCTS.filter(p => 
+    list.includes(p.id) || list.includes(p.slug) || list.includes(String(p.id))
+  );
 
   // Size picker modal for "Move All to Bag"
   const [showSizePicker, setShowSizePicker] = useState(false);

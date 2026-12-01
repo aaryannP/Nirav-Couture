@@ -90,19 +90,44 @@ export default function Navbar() {
           <Link
             href="/"
             className="brand-logo-zed"
+            aria-label="ERA43 Home"
             suppressHydrationWarning
             style={isHomePage && mounted ? {
               transform: `translateY(${(1 - scrollProgress) * 260}px) scale(${1 + (1 - scrollProgress) * 2.2})`,
               transformOrigin: 'center center',
-              color: scrollProgress > 0.75 ? '#000000' : '#FFFFFF',
-              textShadow: scrollProgress > 0.75 ? 'none' : '0 8px 30px rgba(0,0,0,0.9), 0 2px 10px rgba(0,0,0,0.6)',
-              transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease, text-shadow 0.3s ease',
-              willChange: 'transform, color',
+              transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+              willChange: 'transform',
               zIndex: 1001,
               pointerEvents: scrollProgress > 0.75 ? 'auto' : 'none'
             } : undefined}
           >
-            <h1 style={{ color: 'inherit' }}>ERA43</h1>
+            <div className="brand-logo-img-wrapper" suppressHydrationWarning>
+              {/* White Logo (For Hero Center) */}
+              <img
+                src="/images/brand/logo-full-white.png"
+                alt="ERA43"
+                className="brand-logo-img"
+                suppressHydrationWarning
+                style={{
+                  opacity: isHomePage && mounted ? (scrollProgress > 0.75 ? 0 : 1) : 0,
+                  filter: 'drop-shadow(0 8px 24px rgba(0,0,0,0.9)) drop-shadow(0 2px 8px rgba(0,0,0,0.6))',
+                  transition: 'opacity 0.3s ease',
+                  visibility: isHomePage && mounted ? (scrollProgress > 0.85 ? 'hidden' : 'visible') : 'hidden'
+                }}
+              />
+              {/* Black Logo (For White Top Sticky Navbar) */}
+              <img
+                src="/images/brand/logo-full-black.png"
+                alt="ERA43"
+                className="brand-logo-img"
+                suppressHydrationWarning
+                style={{
+                  opacity: isHomePage && mounted ? (scrollProgress > 0.75 ? 1 : 0) : 1,
+                  transition: 'opacity 0.3s ease',
+                  visibility: isHomePage && mounted ? (scrollProgress < 0.7 ? 'hidden' : 'visible') : 'visible'
+                }}
+              />
+            </div>
           </Link>
 
           {/* Right: Account, Wishlist, Animated Shopping Cart */}
@@ -143,40 +168,53 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+
+        {/* 3. Drop-Down Search Overlay (Docked directly underneath navbar) */}
+        <div className={`search-overlay-zed ${isSearchOpen ? 'active' : ''}`}>
+          <div className="container">
+            <form onSubmit={handleSearchSubmit} className="search-form-inner">
+              <input 
+                type="text" 
+                id="navbar-search-input"
+                name="search"
+                aria-label="Search Catalog"
+                placeholder="Search heavyweight t-shirts, oversized, vintage drops..." 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="search-input-field"
+                autoFocus={isSearchOpen}
+              />
+              <button type="submit" className="search-submit-btn">
+                SEARCH
+              </button>
+              <button 
+                type="button" 
+                onClick={() => setIsSearchOpen(false)} 
+                className="search-close-btn"
+                aria-label="Close search"
+                title="Close"
+              >
+                ✕
+              </button>
+            </form>
+          </div>
+        </div>
       </header>
 
-      {/* 3. Drop-Down Search Overlay */}
-      <div className={`search-overlay-zed ${isSearchOpen ? 'active' : ''}`}>
-        <div className="container">
-          <form onSubmit={handleSearchSubmit} className="search-form-inner">
-            <input 
-              type="text" 
-              id="navbar-search-input"
-              name="search"
-              aria-label="Search Catalog"
-              placeholder="Search heavyweight t-shirts, oversized, vintage drops..." 
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="search-input-field"
-              autoFocus={isSearchOpen}
-            />
-            <button type="submit" className="search-submit-btn">
-              SEARCH
-            </button>
-          </form>
-        </div>
-      </div>
-
-      {/* 4. Slide-Out Menu Drawer (Zedsonwear Style) */}
+      {/* 4. Slide-Out Menu Drawer (Zedsonwear Style - Overlays on top of everything) */}
       <div 
         className={`menu-drawer-backdrop ${isMenuOpen ? 'active' : ''}`}
         onClick={() => setIsMenuOpen(false)}
       />
       <aside className={`menu-drawer-zed ${isMenuOpen ? 'active' : ''}`}>
         <div className="menu-drawer-header">
-          <span style={{ fontWeight: '900', letterSpacing: '0.14em', fontSize: '1.1rem', textTransform: 'uppercase' }}>
-            ERA43
-          </span>
+          <Link href="/" onClick={() => setIsMenuOpen(false)} style={{ display: 'inline-flex', alignItems: 'center' }}>
+            <img
+              src="/images/brand/logo-full-black.png"
+              alt="ERA43"
+              style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
+            />
+          </Link>
           <button onClick={() => setIsMenuOpen(false)} className="close-btn" aria-label="Close Menu">
             ✕
           </button>

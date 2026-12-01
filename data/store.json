@@ -9,7 +9,9 @@
       "phone": "+91 79906 29029",
       "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&q=80",
       "provider": "email",
-      "createdAt": "2026-08-01T00:00:00.000Z"
+      "createdAt": "2026-08-01T00:00:00.000Z",
+      "loginAttempts": 0,
+      "otpAttempts": 0
     },
     {
       "id": "usr-cust-01",
@@ -21,9 +23,51 @@
       "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80",
       "provider": "email",
       "createdAt": "2026-08-02T00:00:00.000Z"
+    },
+    {
+      "id": "usr-1792537215687-2544",
+      "name": "Vishal Parmar",
+      "email": "vishal@gmail.com",
+      "passwordHash": "$2b$10$uvOuMw8GHmPpGk1GvVszluT2fYK2Mvi25pApmqFxmr7253rPXH4kS",
+      "role": "CUSTOMER",
+      "phone": "9635214875",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80",
+      "provider": "email",
+      "createdAt": "2026-11-09T00:00:00.000Z",
+      "loginAttempts": 0,
+      "otpAttempts": 0
     }
   ],
   "orders": [
+    {
+      "id": "ERA-ORD-4358887",
+      "userId": "usr-1792537215687-2544",
+      "customerName": "Vishal Parmar",
+      "customerEmail": "vishal@gmail.com",
+      "phone": "9635214875",
+      "shippingAddress": "sahvadi ahmedabad, Ahmedabad - 380040",
+      "totalAmount": 1299,
+      "discountAmount": 0,
+      "finalTotal": 1398,
+      "paymentMethod": "Cash on Delivery (COD)",
+      "paymentStatus": "PENDING_ON_DELIVERY",
+      "orderStatus": "DELIVERED",
+      "status": "DELIVERED",
+      "idempotencyKey": "idem-1794263443352-1gnqgpj",
+      "date": "2026-11-09",
+      "items": [
+        {
+          "id": "era43-ts-002",
+          "title": "ERA43 Signature Crest Graphic Vintage Tee",
+          "price": 1299,
+          "qty": 1,
+          "selectedSize": "S",
+          "selectedColor": 1,
+          "frontImage": "/images/products/ts-002-front.jpg"
+        }
+      ],
+      "createdAt": "2026-11-09T22:30:43.588Z"
+    },
     {
       "id": "ERA-ORD-84920",
       "userId": "usr-cust-01",
@@ -35,7 +79,7 @@
       "discountAmount": 280,
       "finalTotal": 2518,
       "paymentMethod": "UPI / PhonePe",
-      "status": "PROCESSING",
+      "status": "CANCELLED",
       "date": "2026-08-18",
       "items": [
         {
@@ -52,7 +96,8 @@
           "qty": 1,
           "price": 1299
         }
-      ]
+      ],
+      "orderStatus": "CANCELLED"
     },
     {
       "id": "ERA-ORD-84921",

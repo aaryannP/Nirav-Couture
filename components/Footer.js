@@ -20,9 +20,13 @@ export default function Footer() {
         <div className="footer-zed-grid" style={{ marginBottom: '36px' }}>
           {/* Brand Info */}
           <div>
-            <h3 style={{ fontSize: '1.3rem', fontWeight: '900', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '8px' }}>
-              ERA43
-            </h3>
+            <Link href="/" style={{ display: 'inline-block', marginBottom: '12px' }}>
+              <img
+                src="/images/brand/logo-full-black.png"
+                alt="ERA43"
+                style={{ height: '30px', width: 'auto', objectFit: 'contain' }}
+              />
+            </Link>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
               Minimalist Heavyweight Streetwear. Designed in India.
             </p>

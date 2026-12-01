@@ -38,8 +38,36 @@ const ALLOWED_PAYMENT_METHODS = [
 //   - Unauthenticated: 401 Unauthorized
 // ---------------------------------------------------------------------------
 export async function GET(request) {
-  const session = await getVerifiedSession();
   const { searchParams } = new URL(request.url);
+  const trackQuery = (searchParams.get('track') || searchParams.get('orderId') || '').trim();
+
+  // 1. Public Order Tracking & Invoice Lookup (by Order ID, Phone, or Email)
+  if (trackQuery) {
+    const allOrders = await getOrders();
+    const cleanQuery = trackQuery.toUpperCase();
+    const cleanDigits = trackQuery.replace(/\D/g, '');
+
+    const found = allOrders.find(o => {
+      const oId = (o.id || '').toUpperCase();
+      const oPhone = (o.phone || '').replace(/\D/g, '');
+      const oEmail = (o.customerEmail || o.email || '').toLowerCase();
+      return (
+        oId === cleanQuery ||
+        oId.endsWith(cleanQuery) ||
+        (cleanDigits.length >= 10 && oPhone.includes(cleanDigits)) ||
+        (trackQuery.includes('@') && oEmail === trackQuery.toLowerCase())
+      );
+    });
+
+    if (found) {
+      return NextResponse.json({ success: true, data: found });
+    } else {
+      return NextResponse.json({ success: false, error: 'Order not found' }, { status: 404 });
+    }
+  }
+
+  // 2. Authenticated Session Checks (for User Account Orders & Admin Listing)
+  const session = await getVerifiedSession();
   const wantsAll = searchParams.get('all') === 'true';
 
   if (!session) {
