@@ -24,62 +24,12 @@ export async function POST(request) {
     const body = await request.json();
     const { action, name, email, password, phone } = body;
 
-    // ---- REGISTER ----
+    // ---- REGISTER (Enforce 2-Step OTP Flow via /api/auth/otp) ----
     if (action === 'register') {
-      if (!name || !email || !password) {
-        return NextResponse.json({ success: false, error: 'Name, Email, and Password are required.' }, { status: 400 });
-      }
-
-      const trimmedEmail = email.toLowerCase().trim();
-      const trimmedName = name.trim();
-
-      // Strong password validation
-      if (password.length < 8) {
-        return NextResponse.json({ success: false, error: 'Password must be at least 8 characters.' }, { status: 400 });
-      }
-
-      // Check if user already exists in DB
-      const existing = await findUserByEmail(trimmedEmail);
-      if (existing) {
-        return NextResponse.json({ success: false, error: 'An account with this email already exists.' }, { status: 400 });
-      }
-
-      // Cryptographically salt and hash password (10 rounds)
-      const passwordHash = await bcrypt.hash(password, 10);
-
-      const newUser = {
-        id: `usr-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`,
-        name: trimmedName,
-        email: trimmedEmail,
-        passwordHash,
-        role: 'CUSTOMER',
-        phone: phone?.trim() || '',
-        avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(trimmedName)}&background=111111&color=ffffff`,
-        provider: 'email',
-        createdAt: new Date().toISOString()
-      };
-
-      await createUser(newUser);
-
-      // Create cryptographically signed session token
-      const sessionToken = createSessionToken(newUser);
-
-      const { passwordHash: _, ...userSafe } = newUser;
-      const res = NextResponse.json({
-        success: true,
-        message: 'Account registered successfully!',
-        user: userSafe
-      });
-
-      res.cookies.set('nirav_session', sessionToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        maxAge: 60 * 60 * 24 * 7, // 7 days
-        path: '/'
-      });
-
-      return res;
+      return NextResponse.json({
+        success: false,
+        error: 'OTP email verification via /api/auth/otp is required to register a new account.'
+      }, { status: 403 });
     }
 
     // ---- CHECK EMAIL STATUS (Admin detection & Lockout status) ----
@@ -134,7 +84,9 @@ export async function POST(request) {
       if (isAdmin) {
         const expectedSecurityKey = getAdminSecurityKey(user.email, user.phone);
         const providedKey = (body.securityKey || '').trim();
-        const validKeys = [expectedSecurityKey, 'admi@3210', 'admi@9029'];
+        const validKeys = process.env.NODE_ENV === 'production'
+          ? [expectedSecurityKey]
+          : [expectedSecurityKey, 'admi@3210', 'admi@9029'];
 
         if (!providedKey || !validKeys.includes(providedKey)) {
           const currentAttempts = (user.loginAttempts || 0) + 1;

@@ -5,10 +5,11 @@ import AdminGuard from '../../../components/AdminGuard';
 
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState({
-    totalSales: 128450,
-    ordersCount: 42,
-    tshirtsSold: 86,
-    customersCount: 38
+    totalSales: 0,
+    ordersCount: 0,
+    tshirtsSold: 0,
+    customersCount: 0,
+    pendingCount: 0
   });
   const [recentOrders, setRecentOrders] = useState([]);
 
@@ -16,8 +17,32 @@ export default function AdminDashboardPage() {
     fetch('/api/orders?all=true')
       .then(res => res.json())
       .then(data => {
-        if (data.success) setRecentOrders(data.data);
-      });
+        if (data.success && Array.isArray(data.data)) {
+          const orders = data.data;
+          setRecentOrders(orders);
+          const validOrders = orders.filter(o => (o.status || '').toUpperCase() !== 'CANCELLED');
+          const totalSales = validOrders.reduce((sum, o) => sum + Number(o.finalTotal || o.totalAmount || 0), 0);
+          const tshirtsSold = validOrders.reduce((sum, o) => {
+            const items = Array.isArray(o.items) ? o.items : [];
+            return sum + items.reduce((s, item) => s + Number(item.qty || 1), 0);
+          }, 0);
+          const uniqueCustomers = new Set(
+            orders.map(o => (o.customerEmail || o.email || o.phone || o.userId || '').toLowerCase()).filter(Boolean)
+          ).size;
+          const pendingCount = orders.filter(o => {
+            const st = (o.status || '').toUpperCase();
+            return st === 'PENDING' || st === 'CONFIRMED' || st === 'PROCESSING';
+          }).length;
+          setStats({
+            totalSales,
+            ordersCount: orders.length,
+            tshirtsSold,
+            customersCount: uniqueCustomers,
+            pendingCount
+          });
+        }
+      })
+      .catch(() => {});
   }, []);
 
   return (
@@ -73,19 +98,19 @@ export default function AdminDashboardPage() {
             <div className="stat-card">
               <span className="stat-label">Total Orders</span>
               <div className="stat-value">{stats.ordersCount}</div>
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>4 pending fulfillment</span>
+              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{stats.pendingCount} pending fulfillment</span>
             </div>
 
             <div className="stat-card">
               <span className="stat-label">T-Shirts Sold</span>
               <div className="stat-value">{stats.tshirtsSold}</div>
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Oversized tees top seller</span>
+              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Units across non-cancelled orders</span>
             </div>
 
             <div className="stat-card">
-              <span className="stat-label">Registered Customers</span>
+              <span className="stat-label">Unique Customers</span>
               <div className="stat-value">{stats.customersCount}</div>
-              <span style={{ fontSize: '0.78rem', color: '#10B981', fontWeight: '600' }}>↑ 12 new signups</span>
+              <span style={{ fontSize: '0.78rem', color: '#10B981', fontWeight: '600' }}>Verified from persisted orders</span>
             </div>
           </div>
 

@@ -36,9 +36,51 @@
       "createdAt": "2026-11-09T00:00:00.000Z",
       "loginAttempts": 0,
       "otpAttempts": 0
+    },
+    {
+      "id": "usr-1796112834093-2082",
+      "name": "AAAaaa",
+      "email": "aaabbb@gmail.com",
+      "passwordHash": "$2b$10$hHJvB3aVP8R2izspj.cLBuGmL37lFAFCCY681lqsLDbik0AySWtsG",
+      "role": "CUSTOMER",
+      "phone": "8526341798",
+      "isVerified": true,
+      "otpCode": null,
+      "otpExpiresAt": null,
+      "otpAttempts": 0,
+      "loginAttempts": 0
     }
   ],
   "orders": [
+    {
+      "id": "ERA-ORD-7710460",
+      "userId": "usr-1796112834093-2082",
+      "customerName": "AAAaaa",
+      "customerEmail": "aaabbb@gmail.com",
+      "phone": "8526341798",
+      "shippingAddress": "sdfghjkljhgty, ytfguihbnj - 963524",
+      "totalAmount": 1299,
+      "discountAmount": 0,
+      "finalTotal": 1398,
+      "paymentMethod": "Cash on Delivery (COD)",
+      "paymentStatus": "PENDING_ON_DELIVERY",
+      "orderStatus": "CONFIRMED",
+      "status": "CONFIRMED",
+      "idempotencyKey": "idem-1796112877053-4w0732m",
+      "date": "2026-12-01",
+      "items": [
+        {
+          "id": "era43-ts-002",
+          "title": "ERA43 Signature Crest Graphic Vintage Tee",
+          "price": 1299,
+          "qty": 1,
+          "selectedSize": "S",
+          "selectedColor": 1,
+          "frontImage": "/images/products/ts-002-front.jpg"
+        }
+      ],
+      "createdAt": "2026-12-01T08:14:37.104Z"
+    },
     {
       "id": "ERA-ORD-4358887",
       "userId": "usr-1792537215687-2544",
@@ -207,7 +249,7 @@
         "/images/products/ts-002-side.jpg",
         "/images/products/ts-002-back.jpg"
       ],
-      "stock": 30,
+      "stock": 29,
       "isFeatured": true,
       "isBestseller": false
     },

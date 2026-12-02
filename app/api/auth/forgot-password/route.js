@@ -1,13 +1,18 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { findUserByEmail, updateUser } from '../../../../lib/db';
+import { verifyPasswordResetToken } from '../../../../lib/session';
 
 export async function POST(request) {
   try {
-    const { email, newPassword } = await request.json();
+    const { email, newPassword, resetToken } = await request.json();
 
     if (!email || !newPassword) {
       return NextResponse.json({ success: false, error: 'Email and new password are required.' }, { status: 400 });
+    }
+
+    if (!resetToken) {
+      return NextResponse.json({ success: false, error: 'OTP verification proof (resetToken) is required before resetting password.' }, { status: 403 });
     }
 
     if (newPassword.length < 8) {
@@ -31,6 +36,15 @@ export async function POST(request) {
         remainingSeconds: remainingSec,
         error: 'Account is currently locked due to security protocol. Cannot reset password.'
       }, { status: 423 });
+    }
+
+    // Verify signed single-use reset token from OTP step
+    const validResetToken = verifyPasswordResetToken(resetToken, cleanEmail);
+    if (!validResetToken || user.otpCode !== 'RST_OK' || (user.otpExpiresAt && new Date(user.otpExpiresAt) < new Date())) {
+      return NextResponse.json({
+        success: false,
+        error: 'Invalid or expired OTP reset token. Please complete OTP verification first.'
+      }, { status: 403 });
     }
 
     // Hash new password with bcrypt (10 rounds)

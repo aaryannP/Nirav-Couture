@@ -38,9 +38,9 @@ export default function CartPage() {
     }
   }, [user]);
 
-  // Recalculate shipping AFTER discount (fix: discount applies before threshold check)
+  // Recalculate shipping AFTER discount (matches server threshold ₹1,499)
   const subtotal = cart.reduce((total, item) => total + item.price * item.qty, 0);
-  const freeShippingThreshold = 1999;
+  const freeShippingThreshold = 1499;
   const discountedSubtotal = Math.max(0, subtotal - appliedDiscount);
   const shippingFee = discountedSubtotal >= freeShippingThreshold || cart.length === 0 ? 0 : 99;
   const finalTotal = discountedSubtotal + shippingFee;
@@ -77,6 +77,7 @@ export default function CartPage() {
       pincode: formData.pincode,
       totalAmount: subtotal,
       discountAmount: appliedDiscount,
+      couponCode: appliedDiscount > 0 ? couponCode.trim().toUpperCase() : '',
       finalTotal: finalTotal,
       paymentMethod: formData.paymentMethod,
       idempotencyKey: `idem-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,

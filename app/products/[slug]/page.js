@@ -120,12 +120,14 @@ export default function ProductDetailPage({ params }) {
   const isSaved = wishlist.includes(product.id);
 
   const handleAddToCart = () => {
-    addToCart(product, selectedSize, 1);
+    const colorName = product.colors?.[0]?.name || 'Default';
+    addToCart(product, selectedSize, colorName);
     setIsCartOpen(true);
   };
 
   const handleBuyNow = () => {
-    addToCart(product, selectedSize, 1);
+    const colorName = product.colors?.[0]?.name || 'Default';
+    addToCart(product, selectedSize, colorName);
     if (!user) {
       router.push('/login?redirect=/cart');
     } else {
@@ -478,7 +480,9 @@ export default function ProductDetailPage({ params }) {
           {/* Quick Review Header & Modal Trigger */}
           <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid #E5E7EB', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <span style={{ fontSize: '0.85rem', fontWeight: '800', color: '#000000' }}>★ 4.9</span>
+              <span style={{ fontSize: '0.85rem', fontWeight: '800', color: '#000000' }}>
+                ★ {reviews.length > 0 ? (reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / reviews.length).toFixed(1) : '0.0'}
+              </span>
               <span style={{ fontSize: '0.76rem', color: '#71717A', marginLeft: '6px' }}>({reviews.length} reviews)</span>
             </div>
             <button 

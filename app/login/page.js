@@ -34,6 +34,7 @@ export default function LoginPage() {
   const [forgotStep, setForgotStep] = useState(1);
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotDevOtp, setForgotDevOtp] = useState('');
+  const [forgotResetToken, setForgotResetToken] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const [forgotLoading, setForgotLoading] = useState(false);
@@ -228,7 +229,8 @@ export default function LoginPage() {
     }
   };
 
-  const handleForgotOtpSuccess = () => {
+  const handleForgotOtpSuccess = (data) => {
+    setForgotResetToken(data?.resetToken || '');
     setForgotStep(3);
   };
 
@@ -264,7 +266,8 @@ export default function LoginPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email: forgotEmail,
-          newPassword
+          newPassword,
+          resetToken: forgotResetToken
         })
       });
 

@@ -43,7 +43,7 @@ export async function GET(request) {
     products = INITIAL_PRODUCTS;
   }
 
-  if (!products || products.length === 0) {
+  if ((!products || products.length === 0) && process.env.NODE_ENV !== 'production') {
     products = INITIAL_PRODUCTS;
   }
 
@@ -73,14 +73,29 @@ export async function POST(request) {
   try {
     const body = await request.json();
 
-    if (!body.title || !body.price || !body.frontImage) {
+    if (!body.title || body.price === undefined || !body.frontImage) {
       return NextResponse.json({
         success: false,
         error: 'Missing required fields: Title, Price, and Front Image are mandatory.'
       }, { status: 400 });
     }
 
-    const priceNum = parseFloat(body.price);
+    const priceNum = Number(body.price);
+    if (!Number.isFinite(priceNum) || priceNum <= 0) {
+      return NextResponse.json({
+        success: false,
+        error: 'Price must be a valid positive number.'
+      }, { status: 400 });
+    }
+
+    const stockNum = body.stock !== undefined && body.stock !== '' ? Number(body.stock) : 50;
+    if (!Number.isInteger(stockNum) || stockNum < 0) {
+      return NextResponse.json({
+        success: false,
+        error: 'Stock must be a non-negative integer.'
+      }, { status: 400 });
+    }
+
     const slug = (body.slug || body.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')) + '-' + Date.now().toString().slice(-4);
 
     const newProduct = {
@@ -102,7 +117,7 @@ export async function POST(request) {
         body.backImage || body.frontImage,
         ...(Array.isArray(body.images) ? body.images : [])
       ].filter(Boolean))),
-      stock: parseInt(body.stock || 50, 10),
+      stock: stockNum,
       badge: body.badge || 'NEW ARRIVAL',
       isFeatured: body.isFeatured || false,
       isBestseller: body.isBestseller || false
@@ -131,6 +146,18 @@ export async function PUT(request) {
     const body = await request.json();
     if (!body.id) {
       return NextResponse.json({ success: false, error: 'Product ID is required for updating.' }, { status: 400 });
+    }
+    if (body.price !== undefined) {
+      const p = Number(body.price);
+      if (!Number.isFinite(p) || p <= 0) {
+        return NextResponse.json({ success: false, error: 'Price must be a positive number.' }, { status: 400 });
+      }
+    }
+    if (body.stock !== undefined) {
+      const s = Number(body.stock);
+      if (!Number.isInteger(s) || s < 0) {
+        return NextResponse.json({ success: false, error: 'Stock must be a non-negative integer.' }, { status: 400 });
+      }
     }
 
     const updated = await updateProduct(body.id, body);

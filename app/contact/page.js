@@ -12,12 +12,31 @@ export default function ContactPage() {
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
-    setSubmitted(true);
-    setFormData({ name: '', email: '', phone: '', orderId: '', subject: 'Order Inquiry', message: '' });
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSubmitted(true);
+        setFormData({ name: '', email: '', phone: '', orderId: '', subject: 'Order Inquiry', message: '' });
+      } else {
+        setSubmitError(data.error || 'Could not send inquiry. Please try again.');
+      }
+    } catch {
+      setSubmitError('Network error while submitting your inquiry.');
+    }
+    setSubmitting(false);
   };
 
   return (
@@ -115,9 +134,15 @@ export default function ContactPage() {
               SEND US A MESSAGE
             </h2>
 
+            {submitError && (
+              <div style={{ background: '#FEF2F2', border: '1px solid #EF4444', color: '#991B1B', padding: '14px 16px', borderRadius: '6px', marginBottom: '20px', fontSize: '0.88rem', fontWeight: '700' }}>
+                {submitError}
+              </div>
+            )}
+
             {submitted && (
               <div style={{ background: '#ECFDF5', border: '1px solid #10B981', color: '#065F46', padding: '14px 16px', borderRadius: '6px', marginBottom: '20px', fontSize: '0.88rem', fontWeight: '700' }}>
-                Thank you for contacting ERA43. Your inquiry has been registered and our support team will respond within 24 hours.
+                Thank you for contacting ERA43. Your inquiry has been registered and saved for our support team (24h response).
               </div>
             )}
 
@@ -225,8 +250,8 @@ export default function ContactPage() {
                 />
               </div>
 
-              <button type="submit" className="btn-zed-solid" style={{ marginTop: '6px' }}>
-                SUBMIT REQUEST
+              <button type="submit" className="btn-zed-solid" style={{ marginTop: '6px' }} disabled={submitting}>
+                {submitting ? 'SENDING...' : 'SUBMIT REQUEST'}
               </button>
             </form>
           </div>

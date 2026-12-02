@@ -28,7 +28,9 @@ function ProductSkeleton() {
 function ProductsCatalogContent() {
   const searchParams = useSearchParams();
   const categoryFromUrl = searchParams.get('category');
+  const searchFromUrl = searchParams.get('search') || '';
 
+  const [products, setProducts] = useState(INITIAL_PRODUCTS);
   const [selectedCategory, setSelectedCategory] = useState(categoryFromUrl || 'all');
   const [sortBy, setSortBy] = useState('featured');
   const [loading, setLoading] = useState(true);
@@ -38,14 +40,32 @@ function ProductsCatalogContent() {
   }, [categoryFromUrl]);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 300);
-    return () => clearTimeout(t);
+    let active = true;
+    fetch('/api/products')
+      .then(res => res.json())
+      .then(data => {
+        if (active && data.success && Array.isArray(data.data)) {
+          setProducts(data.data);
+        }
+        if (active) setLoading(false);
+      })
+      .catch(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
   }, []);
 
   const filteredProducts = useMemo(() => {
-    return INITIAL_PRODUCTS
+    const q = searchFromUrl.trim().toLowerCase();
+    return products
       .filter(product => {
-        return selectedCategory === 'all' || product.category === selectedCategory;
+        const matchesCat = selectedCategory === 'all' || product.category === selectedCategory;
+        const matchesSearch = !q ||
+          (product.title || '').toLowerCase().includes(q) ||
+          (product.description || '').toLowerCase().includes(q) ||
+          (product.fitType || '').toLowerCase().includes(q) ||
+          (product.category || '').toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
       })
       .sort((a, b) => {
         if (sortBy === 'price-low') return a.price - b.price;
@@ -53,7 +73,7 @@ function ProductsCatalogContent() {
         if (sortBy === 'rating') return (b.rating || 0) - (a.rating || 0);
         return 0;
       });
-  }, [selectedCategory, sortBy]);
+  }, [products, selectedCategory, sortBy, searchFromUrl]);
 
   return (
     <div style={{ padding: '40px 0 80px', background: '#FFFFFF' }}>

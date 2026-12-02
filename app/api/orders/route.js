@@ -37,11 +37,53 @@ const ALLOWED_PAYMENT_METHODS = [
 //   - Customer: returns only their own orders (filtered by verified session.id)
 //   - Unauthenticated: 401 Unauthorized
 // ---------------------------------------------------------------------------
+function parseStrictQty(val) {
+  if (typeof val === 'number') return Number.isInteger(val) ? val : NaN;
+  const s = String(val ?? '').trim();
+  return /^\d+$/.test(s) ? Number(s) : NaN;
+}
+
+function maskGuestOrder(order) {
+  const rawPhone = String(order.phone || '');
+  const maskedPhone = rawPhone.length >= 4 ? `******${rawPhone.slice(-4)}` : 'Protected';
+  const rawAddr = String(order.shippingAddress || '');
+  const parts = rawAddr.split(',');
+  const maskedAddress = parts.length > 1 ? `***, ${parts.slice(-1)[0].trim()}` : 'Delivery Destination Verified';
+  return {
+    id: order.id,
+    customerName: order.customerName ? `${String(order.customerName).split(' ')[0]} ***` : 'Verified Customer',
+    customerEmail: 'Protected',
+    phone: maskedPhone,
+    shippingAddress: maskedAddress,
+    totalAmount: order.totalAmount,
+    discountAmount: order.discountAmount,
+    finalTotal: order.finalTotal,
+    paymentMethod: order.paymentMethod,
+    paymentStatus: order.paymentStatus,
+    orderStatus: order.orderStatus || order.status,
+    status: order.status || order.orderStatus,
+    date: order.date,
+    items: (order.items || []).map(it => ({
+      id: it.id,
+      title: it.title,
+      price: it.price,
+      qty: it.qty,
+      selectedSize: it.selectedSize,
+      selectedColor: it.selectedColor,
+      frontImage: it.frontImage
+    }))
+  };
+}
+
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
-  const trackQuery = (searchParams.get('track') || searchParams.get('orderId') || '').trim();
+  const trackParam = (searchParams.get('track') || '').trim();
+  const orderIdParam = (searchParams.get('orderId') || '').trim();
+  const trackQuery = trackParam || orderIdParam;
+  const session = await getVerifiedSession();
+  const isAdmin = session && (session.role === 'ADMIN' || session.role === 'SUPER_ADMIN');
 
-  // 1. Public Order Tracking & Invoice Lookup (by Order ID, Phone, or Email)
+  // 1. Order Tracking (?track=) & Invoice Lookup (?orderId=) with Ownership Isolation
   if (trackQuery) {
     const allOrders = await getOrders();
     const cleanQuery = trackQuery.toUpperCase();
@@ -59,22 +101,40 @@ export async function GET(request) {
       );
     });
 
-    if (found) {
-      return NextResponse.json({ success: true, data: found });
-    } else {
+    if (!found) {
       return NextResponse.json({ success: false, error: 'Order not found' }, { status: 404 });
     }
+
+    const isOwner = session && (
+      (found.userId && found.userId === session.id) ||
+      (found.user_id && found.user_id === session.id) ||
+      (found.customerEmail && session.email && found.customerEmail.toLowerCase() === session.email.toLowerCase())
+    );
+
+    // Signed-in non-admin customer must strictly own the order
+    if (session && !isAdmin && !isOwner) {
+      return NextResponse.json({ success: false, error: 'Access denied: Order belongs to another customer' }, { status: 403 });
+    }
+
+    // Invoice lookup (?orderId=) requires authenticated owner/admin so unrelated guests cannot pull full tax invoices
+    if (orderIdParam && !session) {
+      return NextResponse.json({ success: false, error: 'Authentication required to view official tax invoice' }, { status: 401 });
+    }
+
+    // Unauthenticated tracking (?track=): return status timeline with PII masked
+    if (!session) {
+      return NextResponse.json({ success: true, data: maskGuestOrder(found) });
+    }
+
+    return NextResponse.json({ success: true, data: found });
   }
 
   // 2. Authenticated Session Checks (for User Account Orders & Admin Listing)
-  const session = await getVerifiedSession();
   const wantsAll = searchParams.get('all') === 'true';
 
   if (!session) {
     return NextResponse.json({ success: false, error: 'Authentication required' }, { status: 401 });
   }
-
-  const isAdmin = session.role === 'ADMIN' || session.role === 'SUPER_ADMIN';
 
   // Security Fix: NEVER allow non-admins to access ?all=true
   if (wantsAll && !isAdmin) {
@@ -86,7 +146,11 @@ export async function GET(request) {
   let orders = allOrders;
   if (!isAdmin) {
     // Regular customers can strictly only view their own orders
-    orders = allOrders.filter(o => o.userId === session.id || o.user_id === session.id);
+    orders = allOrders.filter(o =>
+      o.userId === session.id ||
+      o.user_id === session.id ||
+      (o.customerEmail && session.email && o.customerEmail.toLowerCase() === session.email.toLowerCase())
+    );
   }
 
   return NextResponse.json({ success: true, count: orders.length, data: orders });
@@ -100,11 +164,23 @@ export async function POST(request) {
     const body = await request.json();
     const session = await getVerifiedSession();
 
-    // 1. Idempotency Check — Prevent duplicate payments & orders on retries
+    // 1. Idempotency Check — Prevent duplicate payments & orders on retries (with ownership check)
     const idempotencyKey = request.headers.get('idempotency-key') || body.idempotencyKey || null;
     if (idempotencyKey) {
       const existing = await findOrderByIdempotencyKey(idempotencyKey);
       if (existing) {
+        const isExistingOwner = !session ||
+          session.role === 'ADMIN' ||
+          session.role === 'SUPER_ADMIN' ||
+          existing.userId === session.id ||
+          existing.user_id === session.id ||
+          existing.userId === 'guest';
+        if (!isExistingOwner) {
+          return NextResponse.json({
+            success: false,
+            error: 'Idempotency key belongs to another customer session.'
+          }, { status: 409 });
+        }
         return NextResponse.json({
           success: true,
           message: 'Order already processed (idempotent replay)',
@@ -148,11 +224,11 @@ export async function POST(request) {
     }
 
     for (const item of rawItems) {
-      const qty = parseInt(item.qty, 10);
+      const qty = parseStrictQty(item.qty);
       if (isNaN(qty) || qty < 1 || qty > 5) {
         return NextResponse.json({
           success: false,
-          error: `Invalid quantity for item "${item.title || item.id}". Each item must be between 1 and 5 units.`
+          error: `Invalid quantity for item "${item.title || item.id}". Each item must be an integer between 1 and 5 units.`
         }, { status: 400 });
       }
     }
@@ -171,12 +247,12 @@ export async function POST(request) {
         }, { status: 400 });
       }
 
-      // [AUDIT VERIFIED: MAX QUANTITY 5 ENFORCED] Quantity validation: 1 to 5 per item
-      const qty = parseInt(item.qty, 10);
+      // [AUDIT VERIFIED: MAX QUANTITY 5 ENFORCED] Strict integer quantity validation: 1 to 5 per item
+      const qty = parseStrictQty(item.qty);
       if (isNaN(qty) || qty < 1 || qty > 5) {
         return NextResponse.json({
           success: false,
-          error: `Invalid quantity for "${dbProduct.title}". Each item must be between 1 and 5 units.`
+          error: `Invalid quantity for "${dbProduct.title}". Each item must be an integer between 1 and 5 units.`
         }, { status: 400 });
       }
 
@@ -298,10 +374,24 @@ export async function PUT(request) {
       return NextResponse.json({ success: false, error: 'Order ID and new status are required' }, { status: 400 });
     }
 
-    const validOrderStatuses = ['PENDING', 'PROCESSING', 'CONFIRMED', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
+    const validOrderStatuses = ['PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
     const newOrderStatus = body.status.toUpperCase();
     if (!validOrderStatuses.includes(newOrderStatus)) {
       return NextResponse.json({ success: false, error: 'Invalid order status' }, { status: 400 });
+    }
+
+    // Enforce transition guard on terminal states
+    const existingOrders = await getOrders();
+    const targetOrder = existingOrders.find(o => o.id === body.id);
+    if (!targetOrder) {
+      return NextResponse.json({ success: false, error: 'Order not found' }, { status: 404 });
+    }
+    const currentStatus = (targetOrder.status || targetOrder.orderStatus || 'PENDING').toUpperCase();
+    if ((currentStatus === 'DELIVERED' || currentStatus === 'CANCELLED') && newOrderStatus !== currentStatus) {
+      return NextResponse.json({
+        success: false,
+        error: `Invalid order status transition from terminal state ${currentStatus} to ${newOrderStatus}`
+      }, { status: 400 });
     }
 
     const newPaymentStatus = body.paymentStatus ? body.paymentStatus.toUpperCase() : null;

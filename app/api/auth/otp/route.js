@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { findUserByEmail, updateUser, createUser } from '../../../../lib/db';
 import { generateOtp, sendOtpEmail, sendSuspiciousActivityAlert } from '../../../../lib/email';
-import { createSessionToken } from '../../../../lib/session';
+import { createSessionToken, createPasswordResetToken } from '../../../../lib/session';
 import bcrypt from 'bcryptjs';
 
 export async function POST(request) {
@@ -123,12 +123,17 @@ export async function POST(request) {
       const storedOtp = String(user.otpCode || '').trim();
 
       // 2. CHECK OTP MATCH
-      if (storedOtp && cleanInputOtp === storedOtp) {
-        // Success: Reset counters
+      if (storedOtp && storedOtp !== 'RST_OK' && cleanInputOtp === storedOtp) {
+        // For forgot password, store compact RST_OK flag (fits VARCHAR(10)) + return HMAC-signed resetToken
+        let resetToken = null;
+        if (!isRegister) {
+          resetToken = createPasswordResetToken(cleanEmail);
+        }
+
         const updated = await updateUser(cleanEmail, {
           isVerified: true,
-          otpCode: null,
-          otpExpiresAt: null,
+          otpCode: resetToken ? 'RST_OK' : null,
+          otpExpiresAt: resetToken ? new Date(Date.now() + 10 * 60 * 1000) : null,
           otpAttempts: 0,
           loginAttempts: 0
         });
@@ -142,7 +147,8 @@ export async function POST(request) {
         const res = NextResponse.json({
           success: true,
           message: isRegister ? 'Account verified and activated successfully!' : 'OTP verified successfully.',
-          verified: true
+          verified: true,
+          ...(resetToken ? { resetToken } : {})
         });
 
         if (sessionToken) {

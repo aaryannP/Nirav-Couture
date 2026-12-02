@@ -1,15 +1,27 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import ProductCard from '../components/ProductCard';
 import { INITIAL_PRODUCTS } from '../lib/products-data';
 
 export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [products, setProducts] = useState(INITIAL_PRODUCTS);
+
+  useEffect(() => {
+    fetch('/api/products')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && Array.isArray(data.data) && data.data.length > 0) {
+          setProducts(data.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const filteredProducts = activeCategory === 'all'
-    ? INITIAL_PRODUCTS
-    : INITIAL_PRODUCTS.filter(p => p.category === activeCategory);
+    ? products
+    : products.filter(p => p.category === activeCategory);
 
   return (
     <div>
@@ -71,7 +83,7 @@ export default function HomePage() {
         <div className="container">
           <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
             {[
-              { id: 'all', label: `ALL (${INITIAL_PRODUCTS.length})` },
+              { id: 'all', label: `ALL (${products.length})` },
               { id: 'oversized', label: 'OVERSIZED' },
               { id: 'graphic', label: 'VINTAGE DROPS' },
               { id: 'luxury', label: 'SILK BLEND' },
