@@ -91,8 +91,8 @@ export async function POST(request) {
       return NextResponse.json({
         success: true,
         message: `6-digit verification code sent to ${cleanEmail}`,
-        devMode: emailResult.devMode,
-        devOtp: emailResult.otp // visible in dev mode for seamless testing
+        devMode: Boolean(emailResult.devMode),
+        devOtp: emailResult.devMode ? emailResult.otp : ''
       });
     }
 
