@@ -76,14 +76,14 @@ function ProductsCatalogContent() {
   }, [products, selectedCategory, sortBy, searchFromUrl]);
 
   return (
-    <div style={{ padding: '40px 0 80px', background: '#FFFFFF' }}>
+    <div style={{ padding: '40px 0 80px', background: 'var(--bg-primary)' }}>
       <div className="container">
         {/* Minimal Editorial Header */}
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <span style={{ fontSize: '0.75rem', fontWeight: '800', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'block', marginBottom: '8px' }}>
+          <span style={{ fontSize: '0.75rem', fontWeight: '800', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#612B38', display: 'block', marginBottom: '8px' }}>
             COLLECTION
           </span>
-          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '900', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#000000', marginBottom: '8px' }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '900', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#171719', marginBottom: '8px' }}>
             ALL PRODUCTS
           </h1>
           <p style={{ fontSize: '0.82rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
@@ -97,19 +97,7 @@ function ProductsCatalogContent() {
             <button
               key={cat.value}
               onClick={() => setSelectedCategory(cat.value)}
-              style={{
-                padding: '8px 20px',
-                fontSize: '0.78rem',
-                fontWeight: '800',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                borderRadius: '999px',
-                border: selectedCategory === cat.value ? '1px solid #000' : '1px solid var(--border-medium)',
-                background: selectedCategory === cat.value ? '#000000' : '#FFFFFF',
-                color: selectedCategory === cat.value ? '#FFFFFF' : '#000000',
-                cursor: 'pointer',
-                transition: 'all 0.18s ease'
-              }}
+              className={`filter-pill ${selectedCategory === cat.value ? 'active' : ''}`}
             >
               {cat.label}
             </button>
@@ -126,7 +114,8 @@ function ProductsCatalogContent() {
               value={sortBy}
               onChange={e => setSortBy(e.target.value)}
               style={{
-                background: '#FFFFFF',
+                background: 'var(--bg-card)',
+                color: 'var(--text-primary)',
                 border: '1px solid var(--border-medium)',
                 borderRadius: '4px',
                 padding: '6px 12px',
@@ -176,7 +165,7 @@ function ProductsCatalogContent() {
 export default function ProductsPage() {
   return (
     <Suspense fallback={
-      <div style={{ padding: '40px 0 80px', background: '#FFFFFF' }}>
+      <div style={{ padding: '40px 0 80px', background: 'var(--bg-primary)' }}>
         <div className="container">
           <div className="product-grid-zed">
             {Array.from({ length: 8 }).map((_, i) => <ProductSkeleton key={i} />)}

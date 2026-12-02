@@ -1432,9 +1432,9 @@ export default function OrderConfirmationModal({ order, onClose }) {
                 <div>
                   <div style={{ marginBottom: '6px' }}>
                     <img
-                      src="/images/brand/logo-full-black.png"
+                      src="/images/brand/wordmark-black.png"
                       alt="ERA43"
-                      style={{ height: '32px', width: 'auto', objectFit: 'contain' }}
+                      style={{ height: '28px', width: 'auto', objectFit: 'contain' }}
                     />
                   </div>
                   <p style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '2px 0 6px', color: '#444' }}>

@@ -104,7 +104,7 @@ export default function Navbar() {
             <div className="brand-logo-img-wrapper" suppressHydrationWarning>
               {/* White Logo (For Hero Center) */}
               <img
-                src="/images/brand/logo-full-white.png"
+                src="/images/brand/wordmark-white.png"
                 alt="ERA43"
                 className="brand-logo-img"
                 suppressHydrationWarning
@@ -117,7 +117,7 @@ export default function Navbar() {
               />
               {/* Black Logo (For White Top Sticky Navbar) */}
               <img
-                src="/images/brand/logo-full-black.png"
+                src="/images/brand/wordmark-black.png"
                 alt="ERA43"
                 className="brand-logo-img"
                 suppressHydrationWarning
@@ -133,7 +133,7 @@ export default function Navbar() {
           {/* Right: Account, Wishlist, Animated Shopping Cart */}
           <div className="nav-right">
             {isAdmin && (
-              <Link href="/admin/dashboard" style={{ fontSize: '0.75rem', fontWeight: '800', background: '#000', color: '#fff', padding: '4px 10px', borderRadius: '4px', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              <Link href="/admin/dashboard" style={{ fontSize: '0.75rem', fontWeight: '800', background: '#612B38', color: '#F1EEE8', padding: '4px 10px', borderRadius: '4px', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                 ADMIN
               </Link>
             )}
@@ -210,9 +210,9 @@ export default function Navbar() {
         <div className="menu-drawer-header">
           <Link href="/" onClick={() => setIsMenuOpen(false)} style={{ display: 'inline-flex', alignItems: 'center' }}>
             <img
-              src="/images/brand/logo-full-black.png"
+              src="/images/brand/wordmark-black.png"
               alt="ERA43"
-              style={{ height: '26px', width: 'auto', objectFit: 'contain' }}
+              style={{ height: '24px', width: 'auto', objectFit: 'contain' }}
             />
           </Link>
           <button onClick={() => setIsMenuOpen(false)} className="close-btn" aria-label="Close Menu">
@@ -260,8 +260,8 @@ export default function Navbar() {
         </nav>
 
         <div style={{ padding: '24px', borderTop: '1px solid var(--border-light)', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-          <p style={{ fontWeight: '700', color: '#000', marginBottom: '4px' }}>NEED HELP?</p>
-          <a href="https://wa.me/917990629029" target="_blank" rel="noreferrer" style={{ color: '#000', fontWeight: '600' }}>WhatsApp: +91 79906 29029</a>
+          <p style={{ fontWeight: '700', color: '#171719', marginBottom: '4px' }}>NEED HELP?</p>
+          <a href="https://wa.me/917990629029" target="_blank" rel="noreferrer" style={{ color: '#612B38', fontWeight: '700' }}>WhatsApp: +91 79906 29029</a>
           <p style={{ marginTop: '4px' }}>Email: contact@era43.com</p>
         </div>
       </aside>

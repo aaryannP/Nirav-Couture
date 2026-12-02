@@ -61,15 +61,15 @@ export default function HomePage() {
             <span
               style={{
                 display: 'inline-block',
-                background: '#FFFFFF',
-                color: '#000000',
+                background: '#F1EEE8',
+                color: '#171719',
                 padding: '14px 34px',
                 fontWeight: '900',
                 fontSize: '0.85rem',
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
                 borderRadius: '2px',
-                boxShadow: '0 8px 24px rgba(0,0,0,0.5)'
+                boxShadow: '0 8px 24px rgba(23, 23, 25, 0.5)'
               }}
             >
               SHOP COLLECTION
@@ -79,7 +79,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Minimal Category Navigation Strip */}
-      <section style={{ borderBottom: '1px solid var(--border-light)', padding: '24px 0', background: '#FFFFFF' }}>
+      <section style={{ borderBottom: '1px solid var(--border-light)', padding: '24px 0', background: 'var(--bg-primary)' }}>
         <div className="container">
           <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
             {[
@@ -92,19 +92,7 @@ export default function HomePage() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                style={{
-                  padding: '8px 20px',
-                  fontSize: '0.78rem',
-                  fontWeight: '800',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  borderRadius: '999px',
-                  border: activeCategory === cat.id ? '1px solid #000' : '1px solid var(--border-medium)',
-                  background: activeCategory === cat.id ? '#000000' : '#FFFFFF',
-                  color: activeCategory === cat.id ? '#FFFFFF' : '#000000',
-                  cursor: 'pointer',
-                  transition: 'all 0.18s ease'
-                }}
+                className={`filter-pill ${activeCategory === cat.id ? 'active' : ''}`}
               >
                 {cat.label}
               </button>
@@ -125,7 +113,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. Minimal Lookbook Feature Banner */}
-      <section style={{ position: 'relative', width: '100%', height: '55vh', minHeight: '380px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#111111', color: '#FFFFFF', overflow: 'hidden' }}>
+      <section style={{ position: 'relative', width: '100%', height: '55vh', minHeight: '380px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#171719', color: '#F1EEE8', overflow: 'hidden' }}>
         <img
           src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=1600&q=85"
           alt="ERA43 Lookbook"
@@ -137,7 +125,8 @@ export default function HomePage() {
           </h2>
           <Link
             href="/products?category=oversized"
-            style={{ display: 'inline-block', background: '#000000', color: '#FFFFFF', border: '1px solid #FFFFFF', padding: '12px 28px', fontSize: '0.82rem', fontWeight: '800', letterSpacing: '0.12em', textTransform: 'uppercase', borderRadius: '4px' }}
+            className="btn-primary"
+            style={{ borderColor: '#F1EEE8', borderRadius: '4px' }}
           >
             EXPLORE HEAVYWEIGHT
           </Link>

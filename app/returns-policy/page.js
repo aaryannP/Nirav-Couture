@@ -7,19 +7,19 @@ export const metadata = {
 
 export default function ReturnsPolicyPage() {
   return (
-    <div style={{ padding: '48px 0 90px', background: '#FFFFFF' }}>
+    <div style={{ padding: '48px 0 90px', background: 'var(--bg-primary)' }}>
       <div className="container" style={{ maxWidth: '860px' }}>
         <nav className="zed-breadcrumbs" style={{ marginBottom: '24px' }}>
           <Link href="/">Home</Link>
           <span>/</span>
-          <span style={{ color: '#000000', fontWeight: '800' }}>Return, Refund & Cancellation Policy</span>
+          <span style={{ color: '#171719', fontWeight: '800' }}>Return, Refund & Cancellation Policy</span>
         </nav>
 
         <div style={{ borderBottom: '1px solid var(--border-light)', paddingBottom: '24px', marginBottom: '32px' }}>
-          <span style={{ fontSize: '0.75rem', fontWeight: '800', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'block', marginBottom: '8px' }}>
+          <span style={{ fontSize: '0.75rem', fontWeight: '800', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#612B38', display: 'block', marginBottom: '8px' }}>
             CUSTOMER PROTECTION & COMPLIANCE
           </span>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', fontWeight: '900', letterSpacing: '0.03em', textTransform: 'uppercase', color: '#000000' }}>
+          <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', fontWeight: '900', letterSpacing: '0.03em', textTransform: 'uppercase', color: '#171719' }}>
             RETURN, REFUND & CANCELLATION POLICY
           </h1>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '8px' }}>

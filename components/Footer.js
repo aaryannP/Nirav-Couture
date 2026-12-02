@@ -15,16 +15,16 @@ export default function Footer() {
   };
 
   return (
-    <footer className="site-footer-zed" style={{ marginTop: '60px', padding: '50px 0 30px' }}>
+    <footer className="site-footer-zed">
       <div className="container">
-        <div className="footer-zed-grid" style={{ marginBottom: '36px' }}>
+        <div className="footer-zed-grid" style={{ marginBottom: '40px' }}>
           {/* Brand Info */}
           <div>
-            <Link href="/" style={{ display: 'inline-block', marginBottom: '12px' }}>
+            <Link href="/" style={{ display: 'inline-block', marginBottom: '14px' }}>
               <img
-                src="/images/brand/logo-full-black.png"
+                src="/images/brand/wordmark-oxblood.png"
                 alt="ERA43"
-                style={{ height: '30px', width: 'auto', objectFit: 'contain' }}
+                className="footer-brand-logo"
               />
             </Link>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '16px' }}>

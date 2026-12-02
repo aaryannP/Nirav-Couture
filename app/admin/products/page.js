@@ -812,7 +812,7 @@ export default function AdminProductsPage() {
                           <button 
                             type="button" 
                             onClick={addExtraUrls} 
-                            style={{ padding: '8px 14px', borderRadius: '6px', background: 'var(--accent-gold)', color: '#000000', fontWeight: '700', fontSize: '0.78rem', border: 'none', cursor: 'pointer' }}
+                            style={{ padding: '8px 14px', borderRadius: '6px', background: 'var(--accent-gold)', color: '#F1EEE8', fontWeight: '700', fontSize: '0.78rem', border: 'none', cursor: 'pointer' }}
                           >
                             Add URL
                           </button>

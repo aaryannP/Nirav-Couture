@@ -19,14 +19,14 @@ export default function WhatsAppButton() {
         width: '54px',
         height: '54px',
         borderRadius: '50%',
-        backgroundColor: isHovered ? '#25D366' : '#111111',
+        backgroundColor: isHovered ? '#1DA851' : '#25D366',
         color: '#FFFFFF',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         boxShadow: isHovered 
-          ? '0 8px 24px rgba(37, 211, 102, 0.45)' 
-          : '0 4px 16px rgba(0, 0, 0, 0.25)',
+          ? '0 8px 24px rgba(37, 211, 102, 0.5)' 
+          : '0 4px 16px rgba(37, 211, 102, 0.35)',
         transform: isHovered ? 'scale(1.08) translateY(-2px)' : 'scale(1)',
         transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         zIndex: 999,

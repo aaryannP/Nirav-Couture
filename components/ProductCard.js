@@ -56,7 +56,7 @@ export default function ProductCard({ product }) {
         onMouseLeave={handleMouseLeave}
       >
         {isOutOfStock && (
-          <span className="card-sale-pill" style={{ background: '#000000' }}>
+          <span className="card-sale-pill" style={{ background: '#171719', color: '#F1EEE8' }}>
             SOLD OUT
           </span>
         )}
@@ -72,7 +72,7 @@ export default function ProductCard({ product }) {
           title={isSaved ? "Remove from wishlist" : "Add to wishlist"}
           aria-label="Wishlist"
         >
-          <svg width="17" height="17" fill={isSaved ? "#E8363C" : "none"} stroke={isSaved ? "#E8363C" : "#000000"} strokeWidth="2" viewBox="0 0 24 24">
+          <svg width="17" height="17" fill={isSaved ? "#612B38" : "none"} stroke={isSaved ? "#612B38" : "currentColor"} strokeWidth="2" viewBox="0 0 24 24">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
           </svg>
         </button>
@@ -141,7 +141,7 @@ export default function ProductCard({ product }) {
                     width: activeSlide === idx ? '14px' : '6px',
                     height: '6px',
                     borderRadius: '999px',
-                    background: activeSlide === idx ? '#FFFFFF' : 'rgba(255, 255, 255, 0.5)',
+                    background: activeSlide === idx ? '#F1EEE8' : 'rgba(241, 238, 232, 0.5)',
                     transition: 'all 0.2s ease',
                     padding: 0
                   }}
@@ -158,7 +158,7 @@ export default function ProductCard({ product }) {
         </Link>
 
         <div className="card-zed-prices">
-          <span style={{ color: '#000000' }}>Rs. {product.price.toLocaleString('en-IN')}.00</span>
+          <span style={{ color: '#171719' }}>Rs. {product.price.toLocaleString('en-IN')}.00</span>
         </div>
       </div>
     </div>

@@ -135,7 +135,7 @@ export default function RegisterPage() {
           </div>
 
           {redirectPath === '/cart' && (
-            <div style={{ background: '#000000', color: '#FFFFFF', padding: '14px 16px', borderRadius: '8px', marginBottom: '20px', fontSize: '0.84rem', fontWeight: '700', textAlign: 'center', letterSpacing: '0.02em' }}>
+            <div style={{ background: '#171719', color: '#F1EEE8', padding: '14px 16px', borderRadius: '8px', marginBottom: '20px', fontSize: '0.84rem', fontWeight: '700', textAlign: 'center', letterSpacing: '0.02em' }}>
               🔒 Create an account to complete your checkout. Your bag items are saved!
             </div>
           )}

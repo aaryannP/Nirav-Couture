@@ -92,7 +92,7 @@ export default function CartDrawer() {
                   <path d="M16 10a4 4 0 0 1-8 0"></path>
                 </svg>
               </div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: '800', textTransform: 'uppercase', color: '#000', marginBottom: '8px' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: '800', textTransform: 'uppercase', color: '#171719', marginBottom: '8px' }}>
                 Your Bag is Empty
               </h3>
               <p style={{ fontSize: '0.85rem', marginBottom: '24px' }}>
@@ -114,7 +114,7 @@ export default function CartDrawer() {
                 <div className="panel-item-info">
                   <h4 className="panel-item-title">{item.title}</h4>
                   <div className="panel-item-meta">
-                    SIZE: <strong style={{ color: '#000' }}>{item.selectedSize}</strong> • {item.selectedColor || 'Heavyweight'}
+                    SIZE: <strong style={{ color: '#171719' }}>{item.selectedSize}</strong> • {item.selectedColor || 'Heavyweight'}
                   </div>
                   <div className="panel-item-price">
                     ₹{(item.price * item.qty).toLocaleString('en-IN')}
@@ -169,13 +169,13 @@ export default function CartDrawer() {
               />
               <button 
                 type="submit" 
-                style={{ background: '#000', color: '#fff', padding: '0 16px', fontWeight: '800', fontSize: '0.78rem', borderRadius: 'var(--radius-xs)', letterSpacing: '0.08em' }}
+                className="coupon-apply-btn"
               >
                 APPLY
               </button>
             </form>
             {couponMsg && (
-              <p style={{ fontSize: '0.78rem', color: appliedDiscount > 0 ? '#10B981' : '#E8363C', fontWeight: '700', marginTop: '-8px', marginBottom: '12px' }}>
+              <p style={{ fontSize: '0.78rem', color: appliedDiscount > 0 ? '#10B981' : '#612B38', fontWeight: '700', marginTop: '-8px', marginBottom: '12px' }}>
                 {couponMsg}
               </p>
             )}

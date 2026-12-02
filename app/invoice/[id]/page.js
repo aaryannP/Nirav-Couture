@@ -276,9 +276,9 @@ export default function InvoicePage() {
           <div>
             <div style={{ marginBottom: '6px' }}>
               <img
-                src="/images/brand/logo-full-black.png"
+                src="/images/brand/wordmark-black.png"
                 alt="ERA43"
-                style={{ height: '34px', width: 'auto', objectFit: 'contain' }}
+                style={{ height: '30px', width: 'auto', objectFit: 'contain' }}
               />
             </div>
             <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '2px 0 6px', color: '#444' }}>

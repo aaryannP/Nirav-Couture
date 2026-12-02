@@ -40,20 +40,20 @@ export default function ContactPage() {
   };
 
   return (
-    <div style={{ padding: '48px 0 90px', background: '#FFFFFF' }}>
+    <div style={{ padding: '48px 0 90px', background: 'var(--bg-primary)' }}>
       <div className="container" style={{ maxWidth: '1040px' }}>
         {/* Breadcrumb */}
         <nav className="zed-breadcrumbs" style={{ marginBottom: '24px' }}>
           <Link href="/">Home</Link>
           <span>/</span>
-          <span style={{ color: '#000000', fontWeight: '800' }}>Contact Us</span>
+          <span style={{ color: '#171719', fontWeight: '800' }}>Contact Us</span>
         </nav>
 
         <div style={{ marginBottom: '40px', borderBottom: '1px solid var(--border-light)', paddingBottom: '24px' }}>
-          <span style={{ fontSize: '0.75rem', fontWeight: '800', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'block', marginBottom: '8px' }}>
+          <span style={{ fontSize: '0.75rem', fontWeight: '800', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#612B38', display: 'block', marginBottom: '8px' }}>
             OFFICIAL MERCHANT SUPPORT
           </span>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: '900', letterSpacing: '0.04em', textTransform: 'uppercase', color: '#000000' }}>
+          <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: '900', letterSpacing: '0.04em', textTransform: 'uppercase', color: '#171719' }}>
             CONTACT US
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '8px', maxWidth: '640px' }}>
@@ -63,8 +63,8 @@ export default function ContactPage() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px', alignItems: 'start' }}>
           {/* Left Column: Registered Business & Contact Details (Bank / Payment Gateway KYC Compliant) */}
-          <div style={{ background: '#F8F9FA', padding: '32px', borderRadius: '8px', border: '1px solid var(--border-medium)' }}>
-            <h2 style={{ fontSize: '1.1rem', fontWeight: '900', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '20px', color: '#000000' }}>
+          <div style={{ background: 'var(--bg-secondary)', padding: '32px', borderRadius: '8px', border: '1px solid var(--border-medium)' }}>
+            <h2 style={{ fontSize: '1.1rem', fontWeight: '900', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '20px', color: '#171719' }}>
               MERCHANT & OFFICE DETAILS
             </h2>
 

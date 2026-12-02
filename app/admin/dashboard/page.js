@@ -55,7 +55,7 @@ export default function AdminDashboardPage() {
               <h2 style={{ fontFamily: 'var(--font-serif)', color: 'var(--accent-gold)', fontSize: '1.4rem' }}>
                 ERA43 ADMIN PORTAL
               </h2>
-              <span style={{ fontSize: '0.7rem', background: 'var(--accent-gold)', color: '#000', padding: '2px 8px', borderRadius: '4px', fontWeight: '800' }}>
+              <span style={{ fontSize: '0.7rem', background: 'var(--accent-gold)', color: '#F1EEE8', padding: '2px 8px', borderRadius: '4px', fontWeight: '800' }}>
                 SUPER ADMIN
               </span>
             </div>

@@ -45,9 +45,6 @@ export default function ProductDetailPage({ params }) {
   const [pincode, setPincode] = useState('');
   const [pincodeStatus, setPincodeStatus] = useState(null);
 
-  // Accordion state
-  const [activeAcc, setActiveAcc] = useState('specs');
-
   // Customer Reviews
   const [reviews, setReviews] = useState([
     { id: 1, name: 'Aman V.', rating: 5, date: '12 Aug 2026', comment: 'The 240 GSM heavy cotton feel is unreal. Absolute top tier oversized drop.' },
@@ -192,102 +189,26 @@ export default function ProductDetailPage({ params }) {
         <span style={{ color: '#000000', fontWeight: '700' }}>{product.title}</span>
       </nav>
 
-      {/* 3-Column Studio Purchase Section */}
+      {/* 2-Column Studio Purchase Section */}
       <div className="era-pdp-grid">
         
-        {/* COLUMN 1: LEFT INFO (Title, Price, Story, Specs & Accordions) */}
-        <div className="era-pdp-col-left">
-          <span className="era-pdp-eyebrow">
-            ERA43 // {product.fitType || 'HEAVYWEIGHT OVERSIZED'}
-          </span>
-          <h1 className="era-pdp-title">{product.title}</h1>
-          
-          <div className="era-pdp-price-wrap">
-            <span className="era-pdp-price">Rs. {product.price.toLocaleString('en-IN')}.00</span>
-            {product.originalPrice && product.originalPrice > product.price && (
-              <span className="era-pdp-price-was">Rs. {product.originalPrice.toLocaleString('en-IN')}.00</span>
-            )}
-          </div>
-          
-          <div className="era-pdp-tax-note">
-            Inclusive of all taxes. Free express shipping across India.
-          </div>
-
-          <div className="era-pdp-divider"></div>
-
-          <p className="era-pdp-desc">
-            {product.description || 'Crafted from 240 GSM heavyweight bio-washed organic cotton. Features an engineered drop-shoulder boxy silhouette with clean structured drape for everyday street luxury.'}
-          </p>
-
-          <div className="era-pdp-specs-title">Garment Specifications</div>
-          <ul className="era-pdp-specs-list">
-            <li>240 GSM 100% Super-Combed Cotton</li>
-            <li>Drop-shoulder relaxed oversized silhouette</li>
-            <li>Reinforced high-density ribbed crew collar</li>
-            <li>Pre-shrunk to prevent wash deformation</li>
-            <li>Signature ERA43 high-density finish</li>
-          </ul>
-
-          {/* Minimal Accordions */}
-          <div className="era-accordions-group">
-            <div className="era-acc-item">
-              <button 
-                type="button"
-                className="era-acc-btn"
-                onClick={() => setActiveAcc(activeAcc === 'specs' ? '' : 'specs')}
-              >
-                <span>PRODUCT DETAILS & FIT</span>
-                <span>{activeAcc === 'specs' ? '−' : '+'}</span>
-              </button>
-              {activeAcc === 'specs' && (
-                <div className="era-acc-content">
-                  <p>• Cut: Generous drop-shoulder boxy fit engineered to drape without clinging.</p>
-                  <p>• Stitching: Twin-needle reinforced seams on sleeve & hem for lifetime wear.</p>
-                  <p>• Finish: Bio-softened handfeel with zero scratchiness.</p>
-                </div>
-              )}
-            </div>
-
-            <div className="era-acc-item">
-              <button 
-                type="button"
-                className="era-acc-btn"
-                onClick={() => setActiveAcc(activeAcc === 'care' ? '' : 'care')}
-              >
-                <span>FABRIC & CARE INSTRUCTIONS</span>
-                <span>{activeAcc === 'care' ? '−' : '+'}</span>
-              </button>
-              {activeAcc === 'care' && (
-                <div className="era-acc-content">
-                  <p>• Machine wash cold inside out with similar darks.</p>
-                  <p>• Do not iron directly over typography prints or embroidery.</p>
-                  <p>• Tumble dry gentle or hang dry in shade to maintain fit and wash tone.</p>
-                </div>
-              )}
-            </div>
-
-            <div className="era-acc-item">
-              <button 
-                type="button"
-                className="era-acc-btn"
-                onClick={() => setActiveAcc(activeAcc === 'shipping' ? '' : 'shipping')}
-              >
-                <span>SHIPPING & 7-DAY EXCHANGE</span>
-                <span>{activeAcc === 'shipping' ? '−' : '+'}</span>
-              </button>
-              {activeAcc === 'shipping' && (
-                <div className="era-acc-content">
-                  <p>• Free Express Shipping across all Indian pin codes.</p>
-                  <p>• Orders dispatched within 24 hours from Ahmedabad studio.</p>
-                  <p>• Hassle-free 7-day doorstep return and size exchange support.</p>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* COLUMN 2: CENTER HERO (Studio Showcase + Bottom Thumbnails) */}
+        {/* COLUMN 1: LEFT GALLERY (Vertical Thumbnails Rail + Main Studio Showcase) */}
         <div className="era-pdp-col-center">
+          {/* Vertical Thumbnail Rail (Desktop Left) / Horizontal Row (Mobile) */}
+          <div className="era-studio-thumbs">
+            {galleryImages.map((img, idx) => (
+              <button
+                key={idx}
+                type="button"
+                className={`era-studio-thumb-btn ${selectedImage === img ? 'active' : ''}`}
+                onClick={() => setSelectedImage(img)}
+                aria-label={`View angle ${idx + 1}`}
+              >
+                <img src={img} alt={`Angle ${idx + 1}`} />
+              </button>
+            ))}
+          </div>
+
           <div className="era-studio-stage">
             <img 
               src={selectedImage || product.frontImage} 
@@ -329,7 +250,7 @@ export default function ProductDetailPage({ params }) {
               aria-label="Save to Wishlist"
               title="Save to Wishlist"
             >
-              <svg width="20" height="20" fill={isSaved ? "#E8363C" : "none"} stroke={isSaved ? "#E8363C" : "#000000"} strokeWidth="2" viewBox="0 0 24 24">
+              <svg width="20" height="20" fill={isSaved ? "#612B38" : "none"} stroke={isSaved ? "#612B38" : "#171719"} strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
               </svg>
             </button>
@@ -339,25 +260,26 @@ export default function ProductDetailPage({ params }) {
               {currentImgIndex + 1} / {galleryImages.length}
             </div>
           </div>
-
-          {/* Clean Horizontal Thumbnail Gallery */}
-          <div className="era-studio-thumbs">
-            {galleryImages.map((img, idx) => (
-              <button
-                key={idx}
-                type="button"
-                className={`era-studio-thumb-btn ${selectedImage === img ? 'active' : ''}`}
-                onClick={() => setSelectedImage(img)}
-                aria-label={`View angle ${idx + 1}`}
-              >
-                <img src={img} alt={`Angle ${idx + 1}`} />
-              </button>
-            ))}
-          </div>
         </div>
 
-        {/* COLUMN 3: RIGHT ACTIONS (Sizes, Buy Buttons, WhatsApp, Assurances) */}
+        {/* COLUMN 2: RIGHT PRODUCT INFO, BUY ACTIONS, SPECS & DETAILS */}
         <div className="era-pdp-col-right">
+          <span className="era-pdp-eyebrow">
+            ERA43 // {product.fitType || 'HEAVYWEIGHT OVERSIZED'}
+          </span>
+          <h1 className="era-pdp-title">{product.title}</h1>
+          
+          <div className="era-pdp-price-wrap">
+            <span className="era-pdp-price">Rs. {product.price.toLocaleString('en-IN')}.00</span>
+            {product.originalPrice && product.originalPrice > product.price && (
+              <span className="era-pdp-price-was">Rs. {product.originalPrice.toLocaleString('en-IN')}.00</span>
+            )}
+          </div>
+          
+          <div className="era-pdp-tax-note" style={{ marginBottom: '20px' }}>
+            Inclusive of all taxes. Free express shipping across India.
+          </div>
+
           {/* Size Picker Header */}
           <div className="era-size-header">
             <span className="era-size-title">
@@ -477,18 +399,24 @@ export default function ProductDetailPage({ params }) {
             </div>
           </div>
 
+          <div className="era-pdp-divider"></div>
+
+          <p className="era-pdp-desc" style={{ marginBottom: 0 }}>
+            {product.description || 'Crafted from 240 GSM heavyweight bio-washed organic cotton. Features an engineered drop-shoulder boxy silhouette with clean structured drape for everyday street luxury.'}
+          </p>
+
           {/* Quick Review Header & Modal Trigger */}
-          <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid #E5E7EB', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--border-light)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <span style={{ fontSize: '0.85rem', fontWeight: '800', color: '#000000' }}>
+              <span style={{ fontSize: '0.85rem', fontWeight: '800', color: '#171719' }}>
                 ★ {reviews.length > 0 ? (reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / reviews.length).toFixed(1) : '0.0'}
               </span>
-              <span style={{ fontSize: '0.76rem', color: '#71717A', marginLeft: '6px' }}>({reviews.length} reviews)</span>
+              <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginLeft: '6px' }}>({reviews.length} reviews)</span>
             </div>
             <button 
               type="button"
               onClick={() => setShowReviewModal(true)}
-              style={{ background: 'none', border: 'none', fontSize: '0.74rem', fontWeight: '700', textDecoration: 'underline', color: '#000000', cursor: 'pointer' }}
+              style={{ background: 'none', border: 'none', fontSize: '0.74rem', fontWeight: '700', textDecoration: 'underline', color: '#612B38', cursor: 'pointer' }}
             >
               Write Review
             </button>
@@ -498,13 +426,13 @@ export default function ProductDetailPage({ params }) {
       </div>
 
       {/* Customer Reviews Section */}
-      <div style={{ marginTop: '70px', paddingTop: '40px', borderTop: '1px solid #E5E7EB' }}>
+      <div style={{ marginTop: '70px', paddingTop: '40px', borderTop: '1px solid var(--border-light)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
           <div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em', margin: 0 }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em', margin: 0, color: '#171719' }}>
               VERIFIED BUYER REVIEWS
             </h2>
-            <span style={{ fontSize: '0.8rem', color: '#71717A' }}>Real feedback from streetwear enthusiasts</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Real feedback from streetwear enthusiasts</span>
           </div>
           <button 
             type="button"
@@ -518,15 +446,15 @@ export default function ProductDetailPage({ params }) {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
           {reviews.map(rev => (
-            <div key={rev.id} style={{ background: '#FAFAFA', border: '1px solid #E5E7EB', borderRadius: '8px', padding: '16px 20px' }}>
+            <div key={rev.id} style={{ background: 'var(--bg-card)', border: '1px solid var(--border-medium)', borderRadius: '8px', padding: '16px 20px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <span style={{ fontSize: '0.84rem', fontWeight: '800', color: '#000000' }}>{rev.name}</span>
-                <span style={{ fontSize: '0.75rem', color: '#71717A' }}>{rev.date}</span>
+                <span style={{ fontSize: '0.84rem', fontWeight: '800', color: '#171719' }}>{rev.name}</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{rev.date}</span>
               </div>
-              <div style={{ color: '#000000', fontSize: '0.8rem', marginBottom: '8px' }}>
+              <div style={{ color: '#612B38', fontSize: '0.8rem', marginBottom: '8px' }}>
                 {'★'.repeat(rev.rating)}
               </div>
-              <p style={{ fontSize: '0.82rem', color: '#4B5563', lineHeight: 1.5, margin: 0 }}>
+              <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
                 {rev.comment}
               </p>
             </div>
@@ -536,8 +464,8 @@ export default function ProductDetailPage({ params }) {
 
       {/* Recommended / Complete The Look */}
       {relatedProducts.length > 0 && (
-        <div style={{ marginTop: '80px', paddingTop: '40px', borderTop: '1px solid #E5E7EB' }}>
-          <h2 style={{ fontSize: '1.15rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '24px' }}>
+        <div style={{ marginTop: '80px', paddingTop: '40px', borderTop: '1px solid var(--border-light)' }}>
+          <h2 style={{ fontSize: '1.15rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '24px', color: '#171719' }}>
             COMPLETE THE LOOK // OTHER DROPS
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '20px' }}>
@@ -545,13 +473,13 @@ export default function ProductDetailPage({ params }) {
               const itemSlug = (item.slug || item.id || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
               return (
                 <Link key={item.id} href={`/products/${itemSlug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                  <div style={{ background: '#F4F4F5', borderRadius: '8px', overflow: 'hidden', aspectRatio: '4/5', marginBottom: '12px' }}>
+                  <div style={{ background: 'var(--bg-secondary)', borderRadius: '8px', overflow: 'hidden', aspectRatio: '4/5', marginBottom: '12px' }}>
                     <img src={item.frontImage} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
-                  <div style={{ fontSize: '0.84rem', fontWeight: '800', textTransform: 'uppercase', marginBottom: '4px' }}>
+                  <div style={{ fontSize: '0.84rem', fontWeight: '800', textTransform: 'uppercase', marginBottom: '4px', color: '#171719' }}>
                     {item.title}
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: '#52525B', fontWeight: '600' }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: '600' }}>
                     Rs. {item.price.toLocaleString('en-IN')}.00
                   </div>
                 </Link>
@@ -571,7 +499,7 @@ export default function ProductDetailPage({ params }) {
             </h2>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem', textAlign: 'center', marginBottom: '18px' }}>
               <thead>
-                <tr style={{ background: '#000000', color: '#FFFFFF' }}>
+                <tr style={{ background: '#171719', color: '#F1EEE8' }}>
                   <th style={{ padding: '8px' }}>Size</th>
                   <th style={{ padding: '8px' }}>Chest (in)</th>
                   <th style={{ padding: '8px' }}>Length (in)</th>
@@ -579,10 +507,10 @@ export default function ProductDetailPage({ params }) {
                 </tr>
               </thead>
               <tbody>
-                <tr style={{ borderBottom: '1px solid #EEEEEE' }}><td style={{ padding: '8px' }}>S</td><td>42</td><td>28</td><td>20.5</td></tr>
-                <tr style={{ borderBottom: '1px solid #EEEEEE' }}><td style={{ padding: '8px' }}>M</td><td>44</td><td>29</td><td>21.5</td></tr>
-                <tr style={{ borderBottom: '1px solid #EEEEEE', background: '#F8F9FA', fontWeight: '800' }}><td style={{ padding: '8px' }}>L</td><td>46</td><td>30</td><td>22.5</td></tr>
-                <tr style={{ borderBottom: '1px solid #EEEEEE' }}><td style={{ padding: '8px' }}>XL</td><td>48</td><td>31</td><td>23.5</td></tr>
+                <tr style={{ borderBottom: '1px solid var(--border-light)' }}><td style={{ padding: '8px' }}>S</td><td>42</td><td>28</td><td>20.5</td></tr>
+                <tr style={{ borderBottom: '1px solid var(--border-light)' }}><td style={{ padding: '8px' }}>M</td><td>44</td><td>29</td><td>21.5</td></tr>
+                <tr style={{ borderBottom: '1px solid var(--border-light)', background: 'var(--bg-secondary)', fontWeight: '800' }}><td style={{ padding: '8px' }}>L</td><td>46</td><td>30</td><td>22.5</td></tr>
+                <tr style={{ borderBottom: '1px solid var(--border-light)' }}><td style={{ padding: '8px' }}>XL</td><td>48</td><td>31</td><td>23.5</td></tr>
                 <tr><td style={{ padding: '8px' }}>XXL</td><td>50</td><td>32</td><td>24.5</td></tr>
               </tbody>
             </table>

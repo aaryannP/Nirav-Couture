@@ -329,7 +329,7 @@ export default function LoginPage() {
           </div>
 
           {redirectPath === '/cart' && (
-            <div style={{ background: '#000000', color: '#FFFFFF', padding: '14px 16px', borderRadius: '8px', marginBottom: '20px', fontSize: '0.84rem', fontWeight: '700', textAlign: 'center', letterSpacing: '0.02em' }}>
+            <div style={{ background: '#171719', color: '#F1EEE8', padding: '14px 16px', borderRadius: '8px', marginBottom: '20px', fontSize: '0.84rem', fontWeight: '700', textAlign: 'center', letterSpacing: '0.02em' }}>
               🔒 Sign in to complete your checkout. Your bag items are saved!
             </div>
           )}
@@ -396,7 +396,7 @@ export default function LoginPage() {
                   placeholder="e.g. admi@3210"
                   value={securityKey}
                   onChange={(e) => setSecurityKey(e.target.value)}
-                  style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--border-cream)', fontSize: '0.9rem', background: '#FFFFFF', color: '#111111', outline: 'none' }}
+                  style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--border-cream)', fontSize: '0.9rem', background: 'var(--bg-card)', color: '#171719', outline: 'none' }}
                 />
                 <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '4px', display: 'block' }}>
                   Secret formula: Email first 4 chars + @ + admin mobile last 4 digits (e.g. admi@3210)

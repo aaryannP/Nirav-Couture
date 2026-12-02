@@ -237,7 +237,7 @@ export default function OtpModal({
               onClick={handleAutoFill}
               style={{
                 background: 'var(--accent-gold)',
-                color: '#000000',
+                color: '#F1EEE8',
                 border: 'none',
                 borderRadius: '6px',
                 padding: '7px 14px',
